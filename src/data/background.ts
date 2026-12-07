@@ -12,43 +12,60 @@ export type Role = {
 export const experience: Role[] = [
   {
     title: 'Team Lead',
-    dates: 'June 2026 – present',
+    dates: 'June 2026 to present',
     org: "A'sTechware · Lahore, Pakistan · full-time, on-site",
-    body: 'Held alongside the Software Engineer role. Leads the work on Serva and Restaurant Resource.',
+    body: 'Leads the work on Serva and Restaurant Resource.',
   },
   {
     title: 'Software Engineer',
-    dates: 'September 2025 – present',
+    dates: 'September 2025 to June 2026',
     org: "A'sTechware · Lahore, Pakistan · full-time, on-site",
     body: 'Main backend lead on Serva and Restaurant Resource, including code reviews and optimisation.',
   },
   {
     title: 'Associate Software Engineer',
-    dates: 'July 2024 – September 2025',
+    dates: 'July 2024 to September 2025',
     org: "A'sTechware · Lahore, Pakistan · full-time, on-site",
-    body: 'Worked on Golfpay: bug fixing and query optimisation.',
+    body: 'Worked on Golfpay, including bug fixing and query optimisation.',
   },
 ];
 
 export type Activity = {
-  name: string;
   role: string;
+  org: string;
+  dates: string;
   body?: string;
 };
 
 export const activities: Activity[] = [
   {
-    name: 'Codator (UET society)',
-    role: 'Content Writer and Finance Manager',
-    body: 'Hosted events and technical webinars and seminars.',
+    role: 'Class Representative, B.Sc. Computer Science',
+    org: 'UET Narowal',
+    dates: '2020 to 2024',
+    body: 'Elected for all four years, the link between students and faculty on scheduling, coursework and class coordination.',
   },
   {
-    name: 'UET Narowal Newsline',
+    role: 'Registration Team Lead',
+    org: 'Future Fest',
+    dates: 'February 2024',
+    body: 'Led a team of 30 volunteers running on-site registration and attendee verification, managing credential distribution and verification against pre-registered lists for thousands of attendees.',
+  },
+  {
     role: 'Assistant Coordinator',
+    org: 'UET Narowal Newsline',
+    dates: 'August 2023 to January 2024',
+    body: 'Planned and led an alumni get-together as the main lead, handling event planning and passes.',
   },
   {
-    name: 'IET On Campus UET Lahore',
-    role: 'Chair, Computer Science Chapter',
+    role: 'Chair, CS Chapter',
+    org: 'IET On Campus UET Lahore',
+    dates: 'March 2023 to June 2023',
+  },
+  {
+    role: 'Content Writer and Finance Manager',
+    org: 'Codator, UET society',
+    dates: 'December 2020 to July 2024',
+    body: 'Content Writer from December 2020 to May 2023, then Finance Manager from May 2023 to July 2024. Wrote social-media content, contributed to the campus magazine, and served as master of ceremonies for the society seminars and webinars, introducing speakers before live audiences and in online sessions.',
   },
 ];
 

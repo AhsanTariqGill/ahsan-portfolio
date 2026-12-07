@@ -1,5 +1,5 @@
 /* ------------------------------------------------------------------
-   Ahsan Tariq — portfolio
+   Ahsan Tariq portfolio
    One stylesheet. No framework, no runtime JS.
    ------------------------------------------------------------------ */
 
@@ -1279,7 +1279,7 @@ td strong {
 
 .timeline li {
   display: grid;
-  grid-template-columns: 10.5rem minmax(0, 1fr);
+  grid-template-columns: 11.5rem minmax(0, 1fr);
   gap: 1.5rem;
   padding-block: 1.4rem;
   border-top: 1px solid var(--line);
@@ -1347,6 +1347,16 @@ td strong {
   display: flex;
   flex-wrap: wrap;
   gap: 0.4rem;
+}
+
+/* Flat skills list on the About page. */
+.skill-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  list-style: none;
+  padding: 0;
+  margin: 0;
 }
 
 @media (max-width: 640px) {

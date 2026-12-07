@@ -6,7 +6,7 @@ import { site } from '../data/site';
 const jsonLd = {
   '@context': 'https://schema.org',
   '@type': 'ProfilePage',
-  name: 'Background — Ahsan Tariq',
+  name: 'Background of Ahsan Tariq',
   url: `${site.url}/background`,
   mainEntity: {
     '@type': 'Person',
@@ -21,8 +21,8 @@ const jsonLd = {
 ---
 
 <Base
-  title="Background — experience, education and activities | Ahsan Tariq"
-  description="Experience at A'sTechware (associate software engineer, software engineer, team lead), B.Sc. Computer Science at UET Lahore (Narowal Campus) with CGPA 3.734 / 4.00, student society roles, and the final-year project."
+  title="Background | Ahsan Tariq"
+  description="Experience at A'sTechware, B.Sc. Computer Science at UET Lahore (Narowal Campus) with CGPA 3.734 / 4.00, awards, student activities and the final-year project."
   ogType="profile"
   jsonLd={jsonLd}
 >
@@ -38,7 +38,7 @@ const jsonLd = {
   <section class="container section--tight" id="experience">
     <div class="section-head">
       <div>
-        <p class="eyebrow eyebrow--plain">01 — Experience</p>
+        <p class="eyebrow eyebrow--plain">01 · Experience</p>
         <h2>A'sTechware</h2>
       </div>
       <p class="mono muted">Full-time, on-site, Lahore</p>
@@ -60,15 +60,11 @@ const jsonLd = {
   <section class="container section" id="education">
     <div class="section-head">
       <div>
-        <p class="eyebrow eyebrow--plain">02 — Education and recognition</p>
-        <h2>B.Sc. Computer Science</h2>
+        <p class="eyebrow eyebrow--plain">02 · Education</p>
+        <h2>{site.education.degree}</h2>
       </div>
     </div>
     <dl class="metrics">
-      <div class="metric">
-        <dt>Degree</dt>
-        <dd>{site.education.degree}</dd>
-      </div>
       <div class="metric">
         <dt>Institution</dt>
         <dd>{site.education.institution}</dd>
@@ -86,26 +82,45 @@ const jsonLd = {
         <dd>{site.ielts}</dd>
       </div>
     </dl>
-    <div class="prose">
-      <p style="margin-top: 1.6rem">
-        <strong>Award.</strong> {site.award.text}, {site.award.date}.
-      </p>
+  </section>
+
+  <section class="container section" id="awards">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow eyebrow--plain">03 · Awards</p>
+        <h2>Recognition</h2>
+      </div>
     </div>
+    <ul class="timeline">
+      <li>
+        <span class="timeline__when">{site.award.date}</span>
+        <div>
+          <p class="timeline__body">{site.award.text}.</p>
+        </div>
+      </li>
+      <li>
+        <span class="timeline__when">2022</span>
+        <div>
+          <p class="timeline__body">{site.awsAward}.</p>
+        </div>
+      </li>
+    </ul>
   </section>
 
   <section class="container section" id="activities">
     <div class="section-head">
       <div>
-        <p class="eyebrow eyebrow--plain">03 — Leadership and activities</p>
-        <h2>Student societies</h2>
+        <p class="eyebrow eyebrow--plain">04 · Leadership and activities</p>
+        <h2>Student societies and events</h2>
       </div>
     </div>
     <ul class="timeline">
       {activities.map((activity) => (
         <li>
-          <span class="timeline__when">{activity.role}</span>
+          <span class="timeline__when">{activity.dates}</span>
           <div>
-            <p class="timeline__role">{activity.name}</p>
+            <p class="timeline__role">{activity.role}</p>
+            <p class="timeline__org">{activity.org}</p>
             {activity.body && <p class="timeline__body">{activity.body}</p>}
           </div>
         </li>
@@ -116,7 +131,7 @@ const jsonLd = {
   <section class="container section" id="final-year-project">
     <div class="section-head">
       <div>
-        <p class="eyebrow eyebrow--plain">04 — Final-year project</p>
+        <p class="eyebrow eyebrow--plain">05 · Final-year project</p>
         <h2>Image forgery detection and localisation tool</h2>
       </div>
     </div>

@@ -1,8 +1,5 @@
 /**
- * Coursework, grouped by area. Course names only — no grades or personal
- * identifiers anywhere in this file.
- *
- * `application` is only set where there is a concrete project to point at.
+ * Coursework, grouped by area. Course names only, with no personal identifiers.
  */
 
 export type CourseGroup = {
@@ -43,7 +40,7 @@ export const courseGroups: CourseGroup[] = [
     area: 'AI and machine learning',
     courses: ['Machine Learning', 'Artificial Intelligence', 'Computer Vision and Image Processing'],
     application:
-      'The final-year project is an image forgery detection tool; I trained its models in Google Colab.',
+      'The final-year project is an image forgery detection tool. I trained its models in Google Colab.',
   },
   {
     area: 'Systems',
@@ -53,12 +50,12 @@ export const courseGroups: CourseGroup[] = [
     area: 'Final-year project',
     courses: ['Final Year Project I', 'Final Year Project II'],
     application:
-      'Team lead of four students; an image forgery detection and localisation tool.',
+      'Team lead of four students, building an image forgery detection and localisation tool.',
   },
 ];
 
 export const developmentAreas: string[] = [
-  'Machine learning practice: model training and evaluation beyond coursework and the final-year project.',
+  'Machine learning practice, including model training and evaluation beyond coursework and the final-year project.',
   'Data warehousing and large-scale analytical modelling.',
   'Statistics and probability at the depth research work requires.',
 ];

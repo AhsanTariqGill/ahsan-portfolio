@@ -6,7 +6,7 @@ import { site } from '../data/site';
 const jsonLd = {
   '@context': 'https://schema.org',
   '@type': 'WebPage',
-  name: 'Foundations — Ahsan Tariq',
+  name: 'Foundations of Ahsan Tariq',
   url: `${site.url}/foundations`,
   description:
     'B.Sc. Computer Science coursework at UET Lahore (Narowal Campus), grouped by area, with the projects where each area is used.',
@@ -15,7 +15,7 @@ const jsonLd = {
 ---
 
 <Base
-  title="Foundations — coursework by area | Ahsan Tariq"
+  title="Foundations | Ahsan Tariq"
   description="B.Sc. Computer Science coursework at UET Lahore (Narowal Campus), grouped by area, with the projects where each area is used. Overall CGPA 3.734 / 4.00."
   jsonLd={jsonLd}
 >
@@ -24,7 +24,7 @@ const jsonLd = {
     <h1>Coursework, grouped by area.</h1>
     <p class="lede">
       B.Sc. Computer Science at UET Lahore (Narowal Campus), session 2020 to 2024. Course names
-      only — no individual grades. Overall CGPA 3.734 / 4.00.
+      only. Overall CGPA 3.734 / 4.00.
     </p>
   </div>
 
@@ -43,7 +43,7 @@ const jsonLd = {
             <tr>
               <td><strong>{group.area}</strong></td>
               <td>{group.courses.join(', ')}</td>
-              <td>{group.application ?? '—'}</td>
+              <td>{group.application ?? 'None yet'}</td>
             </tr>
           ))}
         </tbody>
@@ -60,15 +60,14 @@ const jsonLd = {
     </div>
     <div class="prose">
       <p>
-        My practical experience is strongest in the layer that makes AI output usable: pipelines,
-        review steps and audit trails. These are the areas I want to strengthen through the
-        programme.
+        My practical experience is strongest in backend performance and reliability, and I trained
+        models for my final-year project. These are the areas I want to strengthen next.
       </p>
       <ul>
         {developmentAreas.map((area) => <li>{area}</li>)}
       </ul>
       <p>
-        <a href="/work">See the case studies →</a>
+        <a href="/work">See the case studies</a>
       </p>
     </div>
   </section>

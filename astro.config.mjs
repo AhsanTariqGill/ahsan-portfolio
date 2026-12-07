@@ -1,10 +1,11 @@
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 
-// Change `site` to your real domain before deploying — canonical URLs,
-// Open Graph URLs and the sitemap are all generated from it.
+// TODO set the real domain after buying it. This value feeds canonical URLs,
+// Open Graph URLs and the generated sitemap. It is intentionally a reserved,
+// non-resolving placeholder, not a real domain.
 export default defineConfig({
-  site: 'https://ahsantariq.dev',
+  site: 'https://pending-domain.invalid',
   trailingSlash: 'never',
   build: {
     inlineStylesheets: 'auto',
@@ -12,8 +13,7 @@ export default defineConfig({
   integrations: [sitemap()],
   vite: {
     // A leading dot allows the domain and all of its subdomains, so a new
-    // ngrok tunnel hostname keeps working after a restart. Dev/preview only;
-    // these hosts are never used by the static build.
+    // ngrok tunnel hostname keeps working after a restart. Dev and preview only.
     server: {
       allowedHosts: ['.ngrok-free.dev', '.ngrok.app', '.ngrok.io'],
     },

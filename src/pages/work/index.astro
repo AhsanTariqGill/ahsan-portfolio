@@ -7,14 +7,14 @@ const jsonLd = [
   {
     '@context': 'https://schema.org',
     '@type': 'CollectionPage',
-    name: 'Case studies — Ahsan Tariq',
+    name: 'Selected projects by Ahsan Tariq',
     url: `${site.url}/work`,
     description:
-      'Projects covering legal technology, marketplaces, grants discovery and golf operations.',
+      'Projects covering legal technology, construction technology, marketplaces and golf operations.',
     author: { '@type': 'Person', name: site.name, url: site.url },
     hasPart: visibleProjects.map((project) => ({
       '@type': 'Article',
-      name: `${project.name} — ${project.tagline}`,
+      name: `${project.name} case study`,
       url: `${site.url}/work/${project.slug}`,
     })),
   },
@@ -22,16 +22,16 @@ const jsonLd = [
 ---
 
 <Base
-  title="Case studies — Ahsan Tariq"
-  description="Projects covering legal technology, marketplaces, grants discovery and golf operations. Each explains the problem, my role and key technical decisions."
+  title="Selected projects | Ahsan Tariq"
+  description="Projects covering legal technology, construction technology, marketplaces and golf operations. Each case study covers the context, what I did and the stack."
   jsonLd={jsonLd}
 >
   <div class="container page-head">
     <p class="eyebrow">Work</p>
     <h1>Selected projects</h1>
     <p class="lede">
-      Projects covering legal technology, marketplaces, grants discovery and golf operations. Each
-      explains the problem, my role and key technical decisions.
+      Projects covering legal technology, construction technology, marketplaces and golf operations.
+      Each case study covers the context, what I did and the stack.
     </p>
   </div>
 
@@ -49,7 +49,7 @@ const jsonLd = [
             <div class="work-item__stack" style="justify-content: flex-start; margin-top: 1rem">
               {project.cardStack.map((tag) => <span class="tag">{tag}</span>)}
             </div>
-            <p class="card__foot mono">Read case study →</p>
+            <p class="card__foot mono">Read case study</p>
           </a>
         </article>
       ))}

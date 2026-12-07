@@ -1,7 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
 import { visibleProjects, projectNeighbours } from '../../data/projects';
-import { inline } from '../../lib/text';
 import { site } from '../../data/site';
 
 export function getStaticPaths() {
@@ -15,14 +14,11 @@ const { project } = Astro.props;
 const neighbours = projectNeighbours(project.slug);
 const canonical = `${site.url}/work/${project.slug}`;
 
-let sectionNumber = project.sections.length;
-const nextNumber = () => String(++sectionNumber).padStart(2, '0');
-
 const jsonLd = [
   {
     '@context': 'https://schema.org',
     '@type': 'Article',
-    headline: `${project.name} — ${project.tagline}`,
+    headline: `${project.name} case study`,
     description: project.seoDescription,
     url: canonical,
     image: `${site.url}/og/${project.slug}.png`,
@@ -70,10 +66,12 @@ const jsonLd = [
           <dt>Role</dt>
           <dd>{project.role}</dd>
         </dl>
-        <dl class="aside-block" style="margin: 0">
-          <dt>Scope</dt>
-          <dd set:html={inline(project.scope)} />
-        </dl>
+        {project.status && (
+          <dl class="aside-block" style="margin: 0">
+            <dt>Status</dt>
+            <dd>{project.status}</dd>
+          </dl>
+        )}
         <dl class="aside-block" style="margin: 0">
           <dt>Stack</dt>
           <dd>{project.stack.join(' · ')}</dd>
@@ -89,51 +87,25 @@ const jsonLd = [
       </aside>
 
       <div class="case__main">
-        {project.sections.map((section, i) => (
-          <section class="case-section" id={`s${i + 1}`}>
-            <span class="case-section__label">{String(i + 1).padStart(2, '0')}</span>
-            <h2>{section.title}</h2>
-            {section.paragraphs?.map((paragraph) => <p set:html={inline(paragraph)} />)}
-            {section.bullets && (
-              <ul>
-                {section.bullets.map((bullet) => <li set:html={inline(bullet)} />)}
-              </ul>
-            )}
-          </section>
-        ))}
+        <section class="case-section" id="context">
+          <span class="case-section__label">01</span>
+          <h2>Context</h2>
+          <p>{project.context}</p>
+        </section>
 
-        {project.whatIDid && (
-          <section class="case-section">
-            <span class="case-section__label">{nextNumber()}</span>
-            <h2>What I did</h2>
-            <ul>
-              {project.whatIDid.map((item) => <li>{item}</li>)}
-            </ul>
-          </section>
-        )}
+        <section class="case-section" id="what-i-did">
+          <span class="case-section__label">02</span>
+          <h2>What I did</h2>
+          <ul>
+            {project.whatIDid.map((item) => <li>{item}</li>)}
+          </ul>
+        </section>
 
-        {project.skills && (
-          <section class="case-section">
-            <span class="case-section__label">{nextNumber()}</span>
-            <h2>Skills used</h2>
-            <p>{project.skills}</p>
-          </section>
-        )}
-
-        {project.decisions && project.decisions.length > 0 && (
-          <section class="case-section">
-            <span class="case-section__label">{nextNumber()}</span>
-            <h2>Key technical decisions</h2>
-            <ul class="decisions">
-              {project.decisions.map((decision) => (
-                <li class="decision">
-                  <h3>{decision.title}</h3>
-                  <p set:html={inline(decision.body)} />
-                </li>
-              ))}
-            </ul>
-          </section>
-        )}
+        <section class="case-section" id="stack">
+          <span class="case-section__label">03</span>
+          <h2>Stack</h2>
+          <p>{project.stack.join(', ')}</p>
+        </section>
       </div>
     </div>
 
