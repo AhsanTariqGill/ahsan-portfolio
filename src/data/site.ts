@@ -13,7 +13,6 @@ export const site = {
   url: 'https://pending-domain.invalid',
   email: 'ahsantariqgill2479@gmail.com',
   github: 'https://github.com/AhsanTariqGill',
-  linkedin: 'https://www.linkedin.com/in/ahsan-tariq-a1783722b',
   cv: '/ahsan-tariq-cv.pdf',
   bio: 'Software engineer and team lead focused on backend and data systems.',
   description:

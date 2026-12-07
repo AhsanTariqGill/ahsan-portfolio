@@ -19,7 +19,7 @@ const jsonLd = [
       award: `${site.award.text}, ${site.award.date}`,
       address: { '@type': 'PostalAddress', addressLocality: 'Lahore', addressCountry: 'PK' },
       email: `mailto:${site.email}`,
-      sameAs: [site.github, site.linkedin],
+      sameAs: [site.github],
       knowsAbout: ['Backend engineering', ...site.skills],
     },
   },
