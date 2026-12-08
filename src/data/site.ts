@@ -8,9 +8,9 @@ export const site = {
   company: "A'sTechware",
   companyUrl: 'https://astechware.com',
   location: 'Lahore, Pakistan',
-  // TODO set the real domain after buying it. This value feeds canonical URLs,
-  // Open Graph URLs, JSON-LD and the generated sitemap.
-  url: 'https://pending-domain.invalid',
+  // Production domain. This value feeds canonical URLs, Open Graph URLs,
+  // JSON-LD and the generated sitemap.
+  url: 'https://www.ahsantariq.dev',
   email: 'ahsantariqgill2479@gmail.com',
   github: 'https://github.com/AhsanTariqGill',
   cv: '/ahsan-tariq-cv.pdf',

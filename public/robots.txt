@@ -1,5 +1,4 @@
 User-agent: *
 Allow: /
 
-# TODO replace with the real domain once it is set in astro.config.mjs
-Sitemap: https://pending-domain.invalid/sitemap-index.xml
+Sitemap: https://www.ahsantariq.dev/sitemap-index.xml
